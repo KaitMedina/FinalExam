@@ -1,0 +1,39 @@
+/* MOBILE DISPLAY */
+.mobile-screen {
+    display: none;
+}
+
+@media only screen and (max-width:768px){
+    .desktop-screen{
+        display: none;
+    }
+    .mobile-screen{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background-color: black;
+        min-height: 100vh;
+        width: 100%;
+    }
+    .mobile-text{
+        font-family: "Pixelify Sans", sans-serif;
+        font-size: 95px;
+        color: white;
+        opacity: 0;
+        animation: fadeSlideUp 1s ease-out forwards;
+    }
+    @keyframes fadeSlideUp{
+        0%{
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        100%{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* DESKTOP DISPLAY */
