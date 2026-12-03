@@ -1,19 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="eng">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width", initial-scale="1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Welcome to NovusOS!</title>
-    <link rel="stylesheet" href="style.css" fetchpriority="high">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
-</head>
-<div class="mobile-screen">
-    <div class="mobile-text"> Sorry! This demo needs to be played on desktop...</div>
-</div>
-<div class="desktop-screen">
+    <link rel="icon" href="assets/world-wide-web.png" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="mobile-screen">
+      <div class="mobile-text">
+        Sorry! This demo needs to be played on desktop...
+      </div>
+    </div>
 
-</div>
+    <!-- Welcome Screen -->
+    <div class="desktop-on-screen">
+      <div class="desktop-text" id="welcome-screen">
+        <span class="top-line">Welcome to</span>
+        <span class="bottom-line">NovusOS!</span>
+        <button class="login-button" id="login-button">Login</button>
+      </div>
+      <!-- Select your account pseudo-window idk -->
+      <div class="os-window" id="account-screen">
+        <div class="window-header">
+          <span class="window-title">Select your account</span>
+          <div class="window-controls">
+            <span id="close-button">X</span>
+          </div>
+        </div>
+        <!--Pseudo-window content-->
+        <div class="os-window-body">
+          <div class="account-list" id="account-list-view">
+            <button class="account-item" id="account-sydney">
+              <div class="account-icon">
+                <div class="avatar-square">
+                  <img
+                    src="assets/acc-icon.jpg"
+                    alt="account icon of a Siamese Cat with a silly face"
+                  />
+                </div>
+              </div>
+              <span class="account-name">Sydney</span>
+            </button>
+
+            <button class="account-item" id="account-drogo">
+              <div class="account-icon">
+                <div class="avatar-square">
+                  <img
+                    src="assets/acc-icon-2.jpg"
+                    alt="account icon of a bearded dragon"
+                  />
+                </div>
+              </div>
+              <span class="account-name">Drogo</span>
+            </button>
+          </div>
+
+          <!--Drogo Password Prompt-->
+          <form class="password-prompt" id="password-view">
+            <div class="avatar-square small-avatar">
+              <img
+                src="assets/acc-icon-2.jpg"
+                alt="account icon of a bearded dragon"
+              />
+            </div>
+            <span class="account-name">Drogo</span>
+            <input
+              type="password"
+              placeholder="Enter your password"
+              required
+              class="os-input"
+              id="drogo-password-input"
+            />
+            <p class="error-message" id="password-error">Incorrect password!</p>
+
+            <div class="prompt-actions">
+              <button
+                type="button"
+                class="os-button secondary-button"
+                id="back-to-accounts"
+              >
+                Back
+              </button>
+              <button type="submit" class="os-button primary-button">
+                Enter
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
