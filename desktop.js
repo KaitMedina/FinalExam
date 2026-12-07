@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Entry #01",
             author: savedUser || "Detective Stevenson",
             timestamp: localStorage.getItem("novusMyEntryTime") || "12/06/2026 09:35 AM",
-            text: "Hello. This is Detective Stevenson working with Helena PD. I know it's silly introducing myself to a journal that no one will read but I need to keep track of everything I find in the event I discover more information on the disappearance of Sydney. We were lucky that someone found her bright red laptop in a garbage bin not far from her home. This is the last case I'll take on before I retire. My only goal is to find the answer to her family's question: <strong>Where is Sydney?</stong>"
+            text: "Hello. This is Detective Stevenson working with Helena PD. I know it's silly introducing myself to a journal that no one will read but I need to keep track of everything I find in the event I discover more information on the disappearance of Sydney. We were lucky that someone found her bright red laptop in a garbage bin not far from her home. This is the last case I'll take on before I retire. My only goal is to find the answer to her family's question: <strong>Where is Sydney?</strong>"
         },
         "sydney-entry-1":{
             title: "New Laptop!",
@@ -238,18 +238,25 @@ document.addEventListener("DOMContentLoaded", () => {
         journalDisplayMeta.textContent = `Author: ${entry.author} • ${entry.timestamp}`;
 
         if(animateTyping){
-            journalDisplayBody.textContent = "";
+            journalDisplayBody.innerHTML = "";
             let charIndex = 0;
             typingTimer = setInterval(() => {
-                journalDisplayBody.textContent += entry.text.charAt(charIndex);
-                charIndex++;
+                if (entry.text.charAr(charIndex) === "<") {
+                    const closeTagIndex = entry.text.indexOf(">", charIndex);
+                    if (closeTagIndex !== -1){
+                        charIndex = closeTagIndex +1;
+                    }
+                } else{
+                     charIndex++;
+                }
+                
                 journalDisplayBody.innerHTML = entry.text.slice(0,charIndex);
                 if (charIndex >= entry.text.length){
                     stopTypewriter();
                 }
             },28);
         } else {
-            journalDisplayBody.textContent = entry.text;
+            journalDisplayBody.innerHTML = entry.text;
         }
     }
 
