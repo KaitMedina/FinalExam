@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovusOS - Desktop</title>
+    <script src="desktop.js" defer></script>
+    <link rel="icon" href="assets/world-wide-web.png" type="image/x-icon" />
+    <link rel="stylesheet" href="desktop.css" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="os-desktop">
+        <div class="desktop-workspace">
+            <div class="desktop-icons">
+                <button class="desktop-icon" id="icon-recycle">
+                    <img src="assets/recycle-bin.png" alt="Recycling Bin" class="icon-img" />
+                    <span>Recycling Bin</span>
+                </button>
+                <button class="desktop-icon" id="icon-www">
+                    <img src="assets/world-wide-web.png" alt="World Wide Web" class="icon-img" />
+                    <span>World Wide Web</span>
+                </button>
+                <button class="desktop-icon" id="icon-journal">
+                    <img src="assets/journal.png" alt="Journal" class="icon-img" />
+                    <span>Journal</span>
+                </button>
+            </div>
+            <!--World Wide Web-->
+            <div class="app-window" id="window-www">
+                <div class="app-window-header" id="www-header">
+                    <div class="app-window-title">
+                        <img src="assets/world-wide-web.png" alt="" class="window-title-icon" />
+                        <span>World Wide Web - NovusNet</span>
+                    </div>
+                    <button class="window-close-button" id="close-www">X</button>
+                </div>
+                <div class="browser-toolbar">
+                    <button class="browser-nav-button" id="www-home-button" title="Home">
+                        Home
+                    </button>
+                    <form class="browser-address-form" id="www-address-form">
+                        <input type="text" id="www-url-input" class="browser-url-input" value="novus://home"
+                            aria-label="Website address" />
+                        <button type="submit" class="browser-go-button">Go</button>
+                    </form>
+                </div>
+
+                <div class="browser-viewport" id="www-viewport">
+                    <div class="web-page" id="page-home">
+                        <h1 class="web-heading">Welcome to NovusNet!</h1>
+                        <p class="web-subtext">Your retro getaway to NovusOS web.</p>
+                        <div class="bookmark-grid">
+                            <button class="bookmark-card" data-url="novus://news">
+                                <strong>Novus Daily</strong>
+                                <span>Latest system updates & local stories</span>
+                            </button>
+                            <button class="bookmark-card" data-url="novus://forum">
+                                <strong>CyberBoard</strong>
+                                <span>Community messages & threads</span>
+                            </button>
+                            <button class="bookmark-card" data-url="novus://about">
+                                <strong>About NovusOS</strong>
+                                <span>System specs & credits</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Journal-->
+            <div class="app-window" id="window-journal">
+                <div class="app-window-header" id="journal-header">
+                    <div class="app-window-title">
+                        <img src="assets/journal.png" alt="" class="window-title-icon-journal">
+                        <span>Journal - NovusOS</span>
+                    </div>
+                    <button class="window-close-button" id="close-journal">X</button>
+                </div>
+
+                <div class="journal-prompt-overlay" id="journal-prompt">
+                    <div class="journal-prompt-box">
+                        <p class="journal-prompt-text">Do you want to start a new journal?</p>
+                        <div class="journal-prompt-actions">
+                            <button class="os-button primary button" id="journal-yes-button">Yes</button>
+                            <button class="os-button secondary button" id="journal-no-button">No</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="journal-layout" id="journal-layout">
+                    <aside class="journal-sidebar">
+                        <div class="journal-group">
+                            <div class="journal-folder-title">My Journal</div>
+                            <div class="journal-subtabs" id="my-journal-subtabs">
+                                <button class="journal-subtab active" data-entry="my-entry-1" id="my-entry-tab">
+                                    <span class="entry-label">Entry #01</span>
+                                    <span class="entry-timestamp" id="my-entry-timestamp">12/06/2026 09:35 AM</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="journal-group">
+                            <div class="journal-folder-title">Sydney's Journal</div>
+                            <div class="journal-subtabs">
+                                <button class="journal-subtab" data-entry="sydney-entry-1">
+                                    <span class="entry-label">New Laptop!</span>
+                                    <span class="entry-timestamp">09/14/2026 08:12 PM</span>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <main class="journal-reader">
+                        <div class="journal-entry-header">
+                            <h2 class="journal-entry-title" id="journal-display-title">Entry #01</h2>
+                            <span class="journal-entry-meta" id="journal-display-meta">Author: Detective Stevenson •
+                                12/06/2026 09:35 AM</span>
+                        </div>
+                        <div class="journal-entry-body" id="journal-display-body"></div>
+                    </main>
+                </div>
+            </div>
+        </div>
+
+        <div class="start-menu" id="start-menu">
+            <div class="start-menu-sidebar">
+                <span>NovusOS</span>
+            </div>
+
+            <div class="start-menu-items">
+                <button class="start-menu-item" id="menu-save">
+                    <img src="assets/save-icon.png" alt="Save Icon" class="menu-icon-img" />
+                    <span>Save</span>
+                </button>
+                <div class="menu-divider"></div>
+                <button class="start-menu-item" id="menu-logout">
+                    <img src="assets/power-on-off.png" alt="Logout icon" class="menu-icon-img" />
+                    <span>Log out</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="taskbar">
+            <button class="start-button" id="start-button">Start</button>
+            <div class="taskbar-right">
+                <span id="active-user">Sydney</span>
+                <span id="clock">12:00 PM</span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

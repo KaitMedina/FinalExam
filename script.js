@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const windowTitle = document.querySelector(".window-title");
     const passwordInput = document.getElementById("drogo-password-input");
     const passwordError = document.getElementById("password-error");
+    const sydneyButton = document.getElementById("account-sydney");
+    const desktopScreen = document.getElementById(".desktop-on-screen")
 
     function resetAccountWindow() {
         passwordView.classList.remove("active");
@@ -45,6 +47,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     welcomeScreen.classList.remove("fade-out");
                 });
             }
+        });
+    }
+
+    if (sydneyButton){
+        sydneyButton.addEventListener("click", () => {
+            localStorage.setItem("novusUser", "Sydney");
+            if (desktopScreen){
+                desktopScreen.style.transition = "opacity 0.5s ease";
+                desktopScreen.style.opacity = "0";
+            }
+            setTimeout(() => {
+                window.location.href = "desktop.html";
+            }, 400);
         });
     }
 
