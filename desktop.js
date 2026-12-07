@@ -203,13 +203,13 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Entry #01",
             author: savedUser || "Detective Stevenson",
             timestamp: localStorage.getItem("novusMyEntryTime") || "12/06/2026 09:35 AM",
-            text: "Hello. This is Detective Stevensons working with Helena PD. I know it's silly introducing myself to a journal that no one will read but I need to keep track of everything I find in the event I discover more information on the disappearence of Sydney. We were lucky that someone found her bright red laptop in a garbage bin not far from her home. This is the last case I'll take on before I retire. My only goal is to find the answer to her family's question: <strong>Where is Sydney?</stong>"
+            text: "Hello. This is Detective Stevenson working with Helena PD. I know it's silly introducing myself to a journal that no one will read but I need to keep track of everything I find in the event I discover more information on the disappearance of Sydney. We were lucky that someone found her bright red laptop in a garbage bin not far from her home. This is the last case I'll take on before I retire. My only goal is to find the answer to her family's question: <strong>Where is Sydney?</stong>"
         },
         "sydney-entry-1":{
             title: "New Laptop!",
             author:"Sydney",
             timestamp:"09/14/2026 08:12 PM",
-            text:"OMG I finally got everything set up on my BRAND. NEW. LAPTOP!!! I'm so excited!! Wowzers I should definitely start with saying who I am at least in case I get like dementia or something when I'm older LOL. My name is Sydney Fuentes and I'm 21 years old rn. My super cool friend 'Drogo' just sent me his old laptop which still such a big upgrade from what I last had! They have never told me their name funny enough so I only know them by their screen name but still a super awesome person to chat with. Now I just have to update my blog and I'll be all set. YIPPEE!!!"
+            text:"OMG I finally got everything set up on my BRAND. NEW. LAPTOP!!! I'm so excited!! Wowzers I should definitely start with saying who I am at least in case I get like dementia or something when I'm older LOL. My name is Sydney Fuentes and I'm 21 years old rn. My super cool friend 'Drogo' just sent me their old laptop which still such a big upgrade from what I last had! They have never told me their name funny enough so I only know them by their screen name but still a super awesome person to chat with. Now I just have to update my blog and I'll be all set. YIPPEE!!!"
         }
     };
 
@@ -327,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         journalHeader.addEventListener("mousedown",(e) => {
             if (e.target === closeJournalBtn) return;
-            isDragginJournal = true;
+            isDraggingJournal = true;
             joffsetX = e.clientX - journalWindow.offsetLeft;
             joffsetY = e.clientY - journalWindow.offsetTop;
         });
